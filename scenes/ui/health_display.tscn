@@ -1,0 +1,28 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/health_display.gd" id="1_display"]
+[ext_resource type="Texture2D" path="res://assets/ui/hp.png" id="2_hp"]
+
+[node name="HealthDisplay" type="CanvasLayer"]
+script = ExtResource("1_display")
+
+[node name="Empty" type="TextureRect" parent="."]
+modulate = Color(0.32, 0.33, 0.39, 1)
+offset_left = 12.0
+offset_top = 12.0
+mouse_filter = 2
+texture = ExtResource("2_hp")
+
+[node name="Filled" type="Control" parent="."]
+clip_contents = true
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 100.0
+offset_bottom = 36.0
+mouse_filter = 2
+
+[node name="Texture" type="TextureRect" parent="Filled"]
+layout_mode = 0
+mouse_filter = 2
+texture = ExtResource("2_hp")

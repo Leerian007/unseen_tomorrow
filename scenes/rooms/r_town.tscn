@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=14 format=3]
 
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="1_player"]
 [ext_resource type="Texture2D" path="res://assets/backgrounds/town_far.png" id="2_far"]
@@ -8,12 +8,17 @@
 [ext_resource type="Texture2D" path="res://assets/sprites/props/home_intact.png" id="6_home"]
 [ext_resource type="Texture2D" path="res://assets/sprites/props/time_crystal.png" id="7_crystal"]
 [ext_resource type="PackedScene" path="res://scenes/props/town_lamp.tscn" id="8_lamp"]
+[ext_resource type="Script" path="res://scripts/world/room_exit.gd" id="9_training"]
+[ext_resource type="PackedScene" path="res://scenes/ui/health_display.tscn" id="10_health"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(768, 96)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_bound"]
 size = Vector2(16, 384)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_training"]
+size = Vector2(54, 56)
 
 [node name="R_Town" type="Node2D"]
 
@@ -89,3 +94,26 @@ limit_left = 0
 limit_top = 0
 limit_right = 768
 limit_bottom = 360
+
+[node name="HealthDisplay" parent="." instance=ExtResource("10_health")]
+
+[node name="TrainingExit" type="Area2D" parent="."]
+position = Vector2(731, 260)
+collision_layer = 128
+collision_mask = 2
+monitorable = false
+script = ExtResource("9_training")
+destination = "res://scenes/rooms/r_training.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TrainingExit"]
+shape = SubResource("RectangleShape2D_training")
+
+[node name="Label" type="Label" parent="TrainingExit"]
+offset_left = -32.0
+offset_top = -29.0
+theme_override_colors/font_shadow_color = Color(0.07, 0.07, 0.11, 1)
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 12
+text = "E 训练场"
+
+[editable path="Player"]

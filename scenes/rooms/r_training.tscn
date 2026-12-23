@@ -1,0 +1,123 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/training_room.gd" id="1_room"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/enemies/guard.tscn" id="3_guard"]
+[ext_resource type="PackedScene" path="res://scenes/props/training_platform.tscn" id="4_platform"]
+[ext_resource type="PackedScene" path="res://scenes/ui/health_display.tscn" id="5_health"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/town_far.png" id="6_far"]
+[ext_resource type="Texture2D" path="res://assets/backgrounds/town_near.png" id="7_near"]
+[ext_resource type="Script" path="res://scripts/world/room_exit.gd" id="8_exit"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(768, 96)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wall"]
+size = Vector2(16, 384)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_exit"]
+size = Vector2(66, 56)
+
+[node name="R_Training" type="Node2D"]
+script = ExtResource("1_room")
+
+[node name="Background" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="Far" type="Sprite2D" parent="Background"]
+texture = ExtResource("6_far")
+centered = false
+
+[node name="Near" type="Sprite2D" parent="Background"]
+texture = ExtResource("7_near")
+centered = false
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(384, 336)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="Fill" type="Polygon2D" parent="Ground"]
+color = Color(0.16, 0.17, 0.23, 1)
+polygon = PackedVector2Array(-384, -48, 384, -48, 384, 48, -384, 48)
+
+[node name="Edge" type="Polygon2D" parent="Ground"]
+color = Color(0.46, 0.47, 0.56, 1)
+polygon = PackedVector2Array(-384, -48, 384, -48, 384, -44, -384, -44)
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+position = Vector2(-8, 192)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+position = Vector2(776, 192)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+shape = SubResource("RectangleShape2D_wall")
+
+[node name="Platform1" parent="." instance=ExtResource("4_platform")]
+position = Vector2(213, 264)
+
+[node name="Platform2" parent="." instance=ExtResource("4_platform")]
+position = Vector2(289, 240)
+
+[node name="Platform3" parent="." instance=ExtResource("4_platform")]
+position = Vector2(365, 216)
+
+[node name="Checkpoint" type="Marker2D" parent="."]
+position = Vector2(120, 288)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(120, 288)
+
+[node name="Camera2D" parent="Player" index="2"]
+limit_left = 0
+limit_top = 0
+limit_right = 768
+limit_bottom = 360
+
+[node name="Guard" parent="." instance=ExtResource("3_guard")]
+position = Vector2(617, 288)
+
+[node name="HealthDisplay" parent="." instance=ExtResource("5_health")]
+
+[node name="TownExit" type="Area2D" parent="."]
+position = Vector2(42, 260)
+collision_layer = 128
+collision_mask = 2
+monitorable = false
+script = ExtResource("8_exit")
+destination = "res://scenes/rooms/r_town.tscn"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TownExit"]
+shape = SubResource("RectangleShape2D_exit")
+
+[node name="Label" type="Label" parent="TownExit"]
+offset_left = -34.0
+offset_top = -29.0
+offset_right = 44.0
+theme_override_colors/font_shadow_color = Color(0.07, 0.07, 0.11, 1)
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 12
+text = "E 回暮钟镇"
+
+[node name="Controls" type="Label" parent="."]
+offset_left = 122.0
+offset_top = 248.0
+theme_override_colors/font_shadow_color = Color(0.07, 0.07, 0.11, 1)
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 12
+text = "空格 跳跃"
+
+[node name="CombatControls" type="Label" parent="."]
+offset_left = 498.0
+offset_top = 248.0
+theme_override_colors/font_shadow_color = Color(0.07, 0.07, 0.11, 1)
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 12
+text = "J / 左键 攻击"
+
+[editable path="Player"]

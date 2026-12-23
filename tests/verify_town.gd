@@ -89,13 +89,13 @@ func _run() -> void:
 	# 跳跃：jump -> 顶点 -> fall -> 落地 idle
 	Input.action_press("jump")
 	await _tick(2)
-	Input.action_release("jump")
 	_snapshot("起跳")
 	_check(_player.velocity.y <= -300.0 and _visual.animation == &"jump",
 		"起跳初速度 -320 且播放 jump", "vy=%.1f anim=%s" % [_player.velocity.y, String(_visual.animation)])
 	await _tick(26)
 	_snapshot("下落")
 	_check(_visual.animation == &"fall", "下落播放 fall", String(_visual.animation))
+	Input.action_release("jump")
 	await _tick(40)
 	_snapshot("落地")
 	_check(_player.is_on_floor() and absf(_player.global_position.y - 288.0) < 2.0 and _visual.animation == &"idle",

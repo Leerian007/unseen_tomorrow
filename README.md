@@ -4,7 +4,7 @@ Windows 单机 2D 冒险原型。工程使用 Godot **4.8.stable.official** 普�
 
 ## 运行
 
-用 Godot 项目管理器导入根目录的 `project.godot`，打开后按 **F5**。**A/D** 或 **←/→** 移动，**空格/W/↑** 跳跃。当前内部画布为 **640×360**，默认游戏窗口为 **1280×720**。
+用 Godot 项目管理器导入根目录的 `project.godot`，打开后按 **F5**。**A/D** 或 **←/→** 移动，**空格/W/↑** 跳跃，**J/鼠标左键** 攻击。到暮钟镇东边按 **E** 进入训练场，可练习三阶平台和残律守卫战斗。在训练场西侧按 **E** 回镇。当前内部画布为 **640×360**，默认游戏窗口为 **1280×720**。
 
 ## 暮钟镇回归
 
@@ -17,6 +17,15 @@ $godotExe = 'D:/AppFiles/GameProject/godot/Godot_v4.8-stable_win64.exe/Godot_v4.
 ```
 
 测试检查出生、移动、转向、边界碰撞、相机和跳跃。退出码 0 表示通过。
+
+训练场回归覆盖 CT-01 至 CT-04，包括三阶平台、连续 50 次跳跃、攻击时序、躲避守卫攻击、重叠受击与检查点复活。用以下命令分别检查不同帧率下的表现，全程不打开游戏窗口。
+
+```powershell
+foreach ($testFps in 30, 60, 120) {
+    & $godotExe --headless --path . --fixed-fps $testFps --script res://tests/verify_m1.gd
+    if ($LASTEXITCODE -ne 0) { throw "M1 regression failed at $testFps FPS" }
+}
+```
 
 ## Windows x86_64 测试包
 
