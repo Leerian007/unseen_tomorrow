@@ -6,6 +6,8 @@ Windows 单机 2D 冒险原型。工程使用 Godot **4.8.stable.official** 普�
 
 用 Godot 项目管理器导入根目录的 `project.godot`，打开后按 **F5**。**A/D** 或 **←/→** 移动，**空格/W/↑** 跳跃，**J/鼠标左键** 攻击。到暮钟镇东边按 **E** 进入训练场，可练习三阶平台和残律守卫战斗。在训练场西侧按 **E** 回镇。当前内部画布为 **640×360**，默认游戏窗口为 **1280×720**。
 
+在暮钟镇东侧的森林入口按 **E** 去断桥。初次进入时桥处于 B 轨迹，沿断口下方进入地下遗迹。在遗迹按 **E** 拾取时晶碎片后，可在锚点按 **Q** 切到 A 轨迹。经遗迹东侧捷径抵达断桥东岸，从完整的桥面回镇。轨迹和能力在本次运行中保留。
+
 ## 暮钟镇回归
 
 在工程根目录打开 PowerShell，将变量设为本机 Godot 控制台程序的路径。首次检出或资源有变化时，先导入资源。
@@ -25,6 +27,12 @@ foreach ($testFps in 30, 60, 120) {
     & $godotExe --headless --path . --fixed-fps $testFps --script res://tests/verify_m1.gd
     if ($LASTEXITCODE -ne 0) { throw "M1 regression failed at $testFps FPS" }
 }
+```
+
+双轨回归覆盖初始下路、能力解锁、碰撞拒绝、隐藏层停用、跨桥回镇及检查点恢复。
+
+```powershell
+& $godotExe --headless --path . --fixed-fps 60 --script res://tests/verify_m2.gd
 ```
 
 ## Windows x86_64 测试包

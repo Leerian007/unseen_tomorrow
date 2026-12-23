@@ -18,7 +18,7 @@ size = Vector2(768, 96)
 size = Vector2(16, 384)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_training"]
-size = Vector2(54, 56)
+size = Vector2(40, 56)
 
 [node name="R_Town" type="Node2D"]
 
@@ -115,5 +115,33 @@ theme_override_colors/font_shadow_color = Color(0.07, 0.07, 0.11, 1)
 theme_override_constants/shadow_offset_y = 1
 theme_override_font_sizes/font_size = 12
 text = "E 训练场"
+
+[node name="Entrances" type="Node2D" parent="."]
+
+[node name="FromBridge" type="Marker2D" parent="Entrances"]
+position = Vector2(628, 288)
+
+[node name="CP_TOWN" type="Marker2D" parent="Entrances"]
+position = Vector2(201, 288)
+
+[node name="ForestExit" type="Area2D" parent="."]
+position = Vector2(676, 260)
+collision_layer = 128
+collision_mask = 2
+monitorable = false
+script = ExtResource("9_training")
+destination = "res://scenes/rooms/r_bridge.tscn"
+destination_entry = &"FromTown"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ForestExit"]
+shape = SubResource("RectangleShape2D_training")
+
+[node name="Label" type="Label" parent="ForestExit"]
+offset_left = -24.0
+offset_top = -48.0
+theme_override_colors/font_shadow_color = Color(0.07, 0.07, 0.11, 1)
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 12
+text = "E 去森林"
 
 [editable path="Player"]

@@ -22,11 +22,17 @@ enum State { MOVE, ATTACK, HURT, DEAD }
 @export var invulnerability_time: float = 0.7
 @export var respawn_delay: float = 0.85
 
+@export_group("Checkpoint")
+@export_file("*.tscn") var respawn_scene: String
+@export var respawn_entry: StringName
+
+@onready var body_collision: CollisionShape2D = $BodyCollision
 @onready var visual: AnimatedSprite2D = $Visual
 @onready var _camera: Camera2D = $Camera2D
 @onready var _hurtbox: Area2D = $Hurtbox
 @onready var _attack_pivot: Node2D = $AttackPivot
 @onready var _attack: AttackHitbox = $AttackPivot/Hitbox
+@onready var _world := WorldSession.from(self)
 
 var health: int
 var _state: State = State.MOVE
@@ -42,6 +48,20 @@ var _can_cut_jump: bool
 func _ready() -> void:
 	_checkpoint = global_position
 	health = max_health
+	var room := get_parent()
+	var arrival := _world.take_arrival(room.scene_file_path)
+	if arrival == null:
+		return
+	if arrival.entry != &"":
+		var marker := room.get_node_or_null(NodePath("Entrances/%s" % arrival.entry)) as Marker2D
+		if marker == null:
+			push_error("房间缺少入口 %s：%s" % [arrival.entry, room.scene_file_path])
+		else:
+			global_position = marker.global_position
+	if arrival.health > 0:
+		health = mini(arrival.health, max_health)
+	_camera.reset_smoothing()
+	_camera.force_update_scroll()
 
 
 func _physics_process(delta: float) -> void:
@@ -120,6 +140,10 @@ func set_checkpoint(spawn_position: Vector2) -> void:
 	_checkpoint = spawn_position
 
 
+func can_switch_timeline() -> bool:
+	return _state == State.MOVE and is_on_floor()
+
+
 func take_damage(amount: int, direction: int) -> void:
 	if _state == State.DEAD or _invulnerability_left > 0.0 or amount <= 0:
 		return
@@ -142,6 +166,11 @@ func take_damage(amount: int, direction: int) -> void:
 
 
 func _respawn() -> void:
+	if not respawn_scene.is_empty():
+		var error := _world.travel(respawn_scene, respawn_entry)
+		if error == OK:
+			return
+		push_error("无法返回检查点 %s：%s" % [respawn_scene, error_string(error)])
 	global_position = _checkpoint
 	velocity = Vector2.ZERO
 	health = max_health

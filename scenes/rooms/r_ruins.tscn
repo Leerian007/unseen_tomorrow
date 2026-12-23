@@ -1,0 +1,224 @@
+[gd_scene load_steps=15 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/timeline_room.gd" id="room"]
+[ext_resource type="Script" path="res://scripts/world/room_exit.gd" id="exit"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/props/timeline_anchor.tscn" id="anchor"]
+[ext_resource type="PackedScene" path="res://scenes/props/training_platform.tscn" id="platform"]
+[ext_resource type="PackedScene" path="res://scenes/ui/health_display.tscn" id="health"]
+[ext_resource type="PackedScene" path="res://scenes/ui/timeline_overlay.tscn" id="overlay"]
+[ext_resource type="Script" path="res://scripts/world/switch_shard.gd" id="shard_logic"]
+[ext_resource type="Texture2D" path="res://assets/sprites/props/time_crystal.png" id="crystal"]
+
+[sub_resource type="RectangleShape2D" id="Rect_16_480"]
+size = Vector2(16, 480)
+
+[sub_resource type="RectangleShape2D" id="Rect_832_144"]
+size = Vector2(832, 144)
+
+[sub_resource type="RectangleShape2D" id="Rect_52_48"]
+size = Vector2(52, 48)
+
+[sub_resource type="RectangleShape2D" id="Rect_32_32"]
+size = Vector2(32, 32)
+
+[sub_resource type="RectangleShape2D" id="Rect_32_336"]
+size = Vector2(32, 336)
+
+[node name="R_Ruins" type="Node2D"]
+script = ExtResource("room")
+
+[node name="Backdrop" type="CanvasLayer" parent="."]
+layer = -10
+
+[node name="Shade" type="ColorRect" parent="Backdrop"]
+offset_right = 640.0
+offset_bottom = 360.0
+mouse_filter = 2
+color = Color(0.09, 0.13, 0.19, 1)
+
+[node name="Shared" type="Node2D" parent="."]
+
+[node name="LeftWall" type="StaticBody2D" parent="Shared"]
+position = Vector2(-8, 240)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Shared/LeftWall"]
+shape = SubResource("Rect_16_480")
+
+[node name="RightWall" type="StaticBody2D" parent="Shared"]
+position = Vector2(840, 240)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Shared/RightWall"]
+shape = SubResource("Rect_16_480")
+
+[node name="Ground" type="StaticBody2D" parent="Shared"]
+position = Vector2(416, 408)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Shared/Ground"]
+shape = SubResource("Rect_832_144")
+
+[node name="Face" type="Polygon2D" parent="Shared/Ground"]
+color = Color(0.17, 0.20, 0.28, 1)
+polygon = PackedVector2Array(-416, -72, 416, -72, 416, 72, -416, 72)
+
+[node name="Lip" type="Polygon2D" parent="Shared/Ground"]
+color = Color(0.43, 0.56, 0.65, 1)
+polygon = PackedVector2Array(-416, -72, 416, -72, 416, -69, -416, -69)
+
+[node name="LowerReturn" type="Area2D" parent="Shared"]
+position = Vector2(44, 312)
+collision_layer = 128
+collision_mask = 2
+monitorable = false
+script = ExtResource("exit")
+destination = "res://scenes/rooms/r_bridge.tscn"
+destination_entry = &"FromRuinsLower"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Shared/LowerReturn"]
+shape = SubResource("Rect_52_48")
+
+[node name="Prompt" type="Label" parent="Shared/LowerReturn"]
+offset_left = -24.0
+offset_top = -26.0
+theme_override_colors/font_color = Color(0.91, 0.94, 0.92, 1)
+theme_override_colors/font_shadow_color = Color(0.06, 0.08, 0.1, 1)
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 12
+text = "E 回断桥"
+
+[node name="FarStep1" parent="Shared" instance=ExtResource("platform")]
+position = Vector2(614, 312)
+
+[node name="FarStep2" parent="Shared" instance=ExtResource("platform")]
+position = Vector2(690, 288)
+
+[node name="SwitchShard" type="Area2D" parent="Shared"]
+position = Vector2(220, 312)
+collision_layer = 128
+collision_mask = 2
+monitorable = false
+script = ExtResource("shard_logic")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Shared/SwitchShard"]
+shape = SubResource("Rect_52_48")
+
+[node name="Crystal" type="Sprite2D" parent="Shared/SwitchShard"]
+position = Vector2(-24, -40)
+texture = ExtResource("crystal")
+centered = false
+
+[node name="Prompt" type="Label" parent="Shared/SwitchShard"]
+offset_left = -36.0
+offset_top = -47.0
+theme_override_colors/font_color = Color(0.91, 0.94, 0.92, 1)
+theme_override_colors/font_shadow_color = Color(0.06, 0.08, 0.1, 1)
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 12
+text = "E 拾取时晶"
+
+[node name="TimelineA" type="Node2D" parent="."]
+process_mode = 4
+visible = false
+
+[node name="Solids" type="Node2D" parent="TimelineA"]
+
+[node name="Blocker" type="StaticBody2D" parent="TimelineA/Solids"]
+position = Vector2(381, 320)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TimelineA/Solids/Blocker"]
+shape = SubResource("Rect_32_32")
+
+[node name="Face" type="Polygon2D" parent="TimelineA/Solids/Blocker"]
+color = Color(0.30, 0.34, 0.43, 1)
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[node name="Lip" type="Polygon2D" parent="TimelineA/Solids/Blocker"]
+color = Color(0.53, 0.65, 0.68, 1)
+polygon = PackedVector2Array(-16, -16, 16, -16, 16, -13, -16, -13)
+
+[node name="Shortcut" type="Area2D" parent="TimelineA"]
+position = Vector2(769, 312)
+collision_layer = 128
+collision_mask = 2
+monitorable = false
+script = ExtResource("exit")
+destination = "res://scenes/rooms/r_bridge.tscn"
+destination_entry = &"FromRuinsShortcut"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TimelineA/Shortcut"]
+shape = SubResource("Rect_52_48")
+
+[node name="Prompt" type="Label" parent="TimelineA/Shortcut"]
+offset_left = -24.0
+offset_top = -26.0
+theme_override_colors/font_color = Color(0.91, 0.94, 0.92, 1)
+theme_override_colors/font_shadow_color = Color(0.06, 0.08, 0.1, 1)
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 12
+text = "E 断桥捷径"
+
+[node name="TimelineB" type="Node2D" parent="."]
+
+[node name="Solids" type="Node2D" parent="TimelineB"]
+
+[node name="SealedPassage" type="StaticBody2D" parent="TimelineB/Solids"]
+position = Vector2(502, 168)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TimelineB/Solids/SealedPassage"]
+shape = SubResource("Rect_32_336")
+
+[node name="Face" type="Polygon2D" parent="TimelineB/Solids/SealedPassage"]
+color = Color(0.25, 0.27, 0.37, 1)
+polygon = PackedVector2Array(-16, -168, 16, -168, 16, 168, -16, 168)
+
+[node name="Lip" type="Polygon2D" parent="TimelineB/Solids/SealedPassage"]
+color = Color(0.52, 0.55, 0.63, 1)
+polygon = PackedVector2Array(-16, -168, 16, -168, 16, -165, -16, -165)
+
+[node name="GateHint" type="Label" parent="TimelineB"]
+offset_left = 400.0
+offset_top = 279.0
+theme_override_colors/font_color = Color(0.91, 0.94, 0.92, 1)
+theme_override_colors/font_shadow_color = Color(0.06, 0.08, 0.1, 1)
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 12
+text = "切到 A 通行"
+
+[node name="BlockerOutlineTop" type="Polygon2D" parent="TimelineB"]
+color = Color(0.33, 0.47, 0.53, 1)
+polygon = PackedVector2Array(365, 304, 397, 304, 397, 306, 365, 306)
+
+[node name="BlockerOutlineLeft" type="Polygon2D" parent="TimelineB"]
+color = Color(0.33, 0.47, 0.53, 1)
+polygon = PackedVector2Array(365, 306, 367, 306, 367, 336, 365, 336)
+
+[node name="BlockerOutlineRight" type="Polygon2D" parent="TimelineB"]
+color = Color(0.33, 0.47, 0.53, 1)
+polygon = PackedVector2Array(395, 306, 397, 306, 397, 336, 395, 336)
+
+[node name="Anchors" type="Node2D" parent="."]
+
+[node name="Tutorial" parent="Anchors" instance=ExtResource("anchor")]
+position = Vector2(350, 336)
+
+[node name="Entrances" type="Node2D" parent="."]
+
+[node name="FromBridge" type="Marker2D" parent="Entrances"]
+position = Vector2(92, 336)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+position = Vector2(92, 336)
+respawn_scene = "res://scenes/rooms/r_town.tscn"
+respawn_entry = &"CP_TOWN"
+
+[node name="Camera2D" parent="Player" index="2"]
+limit_left = 0
+limit_top = 0
+limit_right = 832
+limit_bottom = 376
+
+[node name="HealthDisplay" parent="." instance=ExtResource("health")]
+
+[node name="TimelineOverlay" parent="." instance=ExtResource("overlay")]
+
+[editable path="Player"]
