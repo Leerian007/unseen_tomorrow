@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://c6f4aqe4hqmls"
+
+[deps]
+
+files=["res://assets/licenses/asset_manifest.file.translation", "res://assets/licenses/asset_manifest.source.translation", "res://assets/licenses/asset_manifest.author.translation", "res://assets/licenses/asset_manifest.license.translation", "res://assets/licenses/asset_manifest.attribution.translation", "res://assets/licenses/asset_manifest.modified.translation", "res://assets/licenses/asset_manifest.commercial.translation", "res://assets/licenses/asset_manifest.notes.translation"]
+
+source_file="res://assets/licenses/asset_manifest.csv"
+dest_files=["res://assets/licenses/asset_manifest.file.translation", "res://assets/licenses/asset_manifest.source.translation", "res://assets/licenses/asset_manifest.author.translation", "res://assets/licenses/asset_manifest.license.translation", "res://assets/licenses/asset_manifest.attribution.translation", "res://assets/licenses/asset_manifest.modified.translation", "res://assets/licenses/asset_manifest.commercial.translation", "res://assets/licenses/asset_manifest.notes.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true
